@@ -11,7 +11,7 @@
 
     ```bash
     git clone https://github.com/lil-fritch/population-stats-service
-    cd population_service
+    cd population-stats-service
     ```
 
 2.  **Зберіть дані (Scrape & Save):**

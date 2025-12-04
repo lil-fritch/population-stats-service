@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: population_db
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d population_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "5433:5432"
+
+  get_data:
+    build: .
+    command: python -m app.main get_data
+    tty: true
+    env_file:
+      - path: .env
+        required: false
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - POSTGRES_PORT=5432 
+
+
+  print_data:
+    build: .
+    command: python -m app.main print_data
+    tty: true
+    env_file:
+      - path: .env
+        required: false
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - POSTGRES_PORT=5432
